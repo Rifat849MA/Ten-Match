@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruang Angka — Ten Match</title>
+  <meta name="description" content="Game latihan logika: temukan pasangan angka yang sama atau berjumlah 10 lewat jalur kosong.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Ruang Angka">
+        <span class="brand-mark"><span>1</span><span>9</span></span>
+        <span class="brand-name">ruang<span>angka</span></span>
+      </a>
+      <div class="topbar-right">
+        <div class="online-indicator" role="status" aria-live="polite">
+          <i></i><span id="connection-label">Mode lokal</span>
+        </div>
+        <button class="account-button" id="account-button" type="button">
+          <span class="avatar" id="avatar">T</span>
+          <span class="account-copy">
+            <strong id="account-name">Tamu</strong>
+            <small id="account-type">AKUN TIDAK RESMI</small>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>TEN MATCH · LATIHAN LOGIKA</p>
+          <h1>Temukan pasangan,<br><span>buka jalurnya.</span></h1>
+          <p class="intro-copy">Cocokkan dua angka yang sama atau berjumlah 10. Pasangan hanya sah bila jalur lurus di antara keduanya sudah kosong. Bersihkan papan sebelum nyawamu habis.</p>
+        </div>
+        <div class="intro-stats">
+          <div class="stat-chip"><span class="stat-icon">♥</span><span><b>3 nyawa</b><small>per permainan</small></span></div>
+          <div class="stat-chip"><span class="stat-icon">✦</span><span><b>Kombo ×9</b><small>pasangan cepat</small></span></div>
+        </div>
+      </section>
+
+      <div class="game-layout">
+        <section class="game-card" aria-label="Papan permainan">
+          <div class="game-topline">
+            <div>
+              <p class="section-kicker">PAPAN 8 × 8</p>
+              <h2>Ten Match
+                <span class="level-pill" id="level-label">LEVEL 01</span>
+                <span class="difficulty-pill medium" id="difficulty-label">MENENGAH</span>
+              </h2>
+            </div>
+            <button class="icon-button" id="new-game" type="button" aria-label="Permainan baru" title="Permainan baru">↻</button>
+          </div>
+
+          <div class="score-strip">
+            <div class="score-box"><span>SKOR</span><strong id="score">000000</strong></div>
+            <div class="score-box"><span>REKOR</span><strong id="best-score">000000</strong></div>
+            <div class="score-box combo-box"><span>KOMBO</span><strong id="combo">×1</strong></div>
+            <div class="score-box lives-box"><span>NYAWA</span><strong id="life-hearts"></strong></div>
+            <div class="score-box timer-box"><span>WAKTU</span><strong id="timer">00:00</strong></div>
+          </div>
+
+          <div class="board-wrap">
+            <div class="board" id="board" role="grid" aria-label="Papan angka"></div>
+            <div class="board-overlay hidden" id="board-overlay">
+              <span class="overlay-spark">✦</span>
+              <strong id="overlay-title">Level selesai!</strong>
+              <span id="overlay-copy"></span>
+              <button class="primary-button" id="next-level" type="button">LANJUT LEVEL <span>→</span></button>
+            </div>
+          </div>
+
+          <div class="game-footer">
+            <p id="game-message" aria-live="polite">Pilih angka untuk mencari pasangannya.</p>
+            <div class="game-actions">
+              <button class="tool-button" id="hint-button" type="button"><span>✦</span>Petunjuk <kbd>H</kbd> <b class="remaining-count" id="hint-count">3</b></button>
+              <button class="tool-button" id="shuffle-button" type="button"><span>⇄</span>Acak ulang <b class="remaining-count" id="shuffle-count">2</b></button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="howto-card">
+            <p class="section-kicker">CARA BERMAIN</p>
+            <div class="rule-row"><span class="rule-number">01</span><p>Pilih dua angka yang <b>sama</b> atau yang <b>jumlahnya 10</b> (mis. 3 + 7).</p></div>
+            <div class="rule-row"><span class="rule-number">02</span><p>Jalur di antaranya harus <b>kosong</b>: lurus horizontal, vertikal, atau diagonal. Ujung baris menyambung ke awal baris berikutnya.</p></div>
+            <div class="rule-row"><span class="rule-number">03</span><p>Salah memilih mengurangi <b>1 nyawa</b>. Nyawa habis, permainan selesai.</p></div>
+            <div class="rule-row"><span class="rule-number">04</span><p>Pasangan beruntun dalam 5 detik menaikkan <b>kombo</b>. Petunjuk −25 poin, acak ulang −75 poin.</p></div>
+            <div class="rule-tip"><span>✦</span>Masuk dengan akun agar rekor tersimpan di Firebase. Sebagai tamu, rekor hanya ada di perangkat ini.</div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span><i>●</i> RUANG ANGKA · TEN MATCH</span>
+      <span>Muh Rizal Taufiq · Rif'at Mutawalli Ahmad · Andi Taufik Qurrohim</span>
+    </footer>
+  </div>
+
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <form method="dialog" class="dialog-close-form">
+      <button class="dialog-close" aria-label="Tutup">×</button>
+    </form>
+    <div class="dialog-brand">
+      <span class="brand-mark small"><span>1</span><span>9</span></span>
+      <span>ruang<span>angka</span></span>
+    </div>
+    <p class="eyebrow"><span class="eyebrow-line"></span>AKUN</p>
+    <h2 id="auth-title">Gabung ke arena.</h2>
+    <p class="dialog-description" id="auth-description">Masuk atau daftar untuk menyimpan rekor terbaik pada akunmu.</p>
+
+    <form id="auth-form" novalidate>
+      <label class="form-field hidden" id="username-field">
+        Nama pemain
+        <input id="auth-username" type="text" maxlength="24" autocomplete="nickname" placeholder="Maksimal 24 karakter">
+      </label>
+      <label class="form-field">
+        Email
+        <input id="auth-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+      </label>
+      <label class="form-field">
+        Password
+        <input id="auth-password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" required>
+      </label>
+      <p class="auth-error" id="auth-error" role="alert"></p>
+      <button class="primary-button auth-submit" id="auth-submit" type="submit">MASUK <span>→</span></button>
+    </form>
+    <button class="auth-switch" id="auth-switch" type="button">Belum punya akun? <b>Daftar</b></button>
+    <p class="auth-local-note hidden" id="auth-local-note">Firebase belum dikonfigurasi, jadi akun belum bisa dipakai. Kamu tetap bisa bermain sebagai tamu.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

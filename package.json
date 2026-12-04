@@ -1,0 +1,11 @@
+{
+  "name": "ruang-angka-ten-match",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  }
+}

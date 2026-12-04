@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.test.js",
+      "dom-stub.js",
+      "helpers.js",
+      "loader.mjs",
+      "fake-*.js",
+      "spike-simulation.js",
+      "package.json",
+      "package-lock.json",
+      "README.md",
+      "*.docx",
+      "firestore.rules"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
